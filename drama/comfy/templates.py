@@ -49,11 +49,14 @@ class WorkflowTemplate:
             if key not in self.params:
                 raise KeyError(f"workflow '{self.name}' 没有参数 '{key}'，"
                                f"可用: {sorted(self.params)}")
-            mapping = self.params[key]
-            node, inp = str(mapping["node"]), mapping["input"]
-            if node not in prompt:
-                raise KeyError(f"workflow '{self.name}' patch 表指向不存在的节点 {node}")
-            prompt[node]["inputs"][inp] = value
+            mappings = self.params[key]
+            if isinstance(mappings, dict):  # 单目标或多目标（如 fps 同时进 LATENTS 和 CreateVideo）
+                mappings = [mappings]
+            for mapping in mappings:
+                node, inp = str(mapping["node"]), mapping["input"]
+                if node not in prompt:
+                    raise KeyError(f"workflow '{self.name}' patch 表指向不存在的节点 {node}")
+                prompt[node]["inputs"][inp] = value
         return prompt
 
     def fingerprint_part(self) -> str:

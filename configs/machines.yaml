@@ -1,4 +1,4 @@
 # GPU 机 ComfyUI 地址（家里 Windows，--listen 0.0.0.0 启动，防火墙放行 8188）
 # ipconfig 看局域网 IP 后填入，例: http://10.86.254.15:8188
-gpu_host: null
+gpu_host: http://10.86.255.9:8188
 poll_interval: 2

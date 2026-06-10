@@ -1,0 +1,15 @@
+template: ltx2_ia2v.json
+version: 1
+params:
+  motion_prompt: {node: "4",  input: "prompt"}
+  negative:      {node: "4",  input: "negative_prompt"}
+  image:         {node: "10", input: "image"}
+  audio:         {node: "30", input: "audio"}
+  width:         {node: "9",  input: "width"}
+  height:        {node: "9",  input: "height"}
+  frames:        {node: "9",  input: "num_frames"}
+  fps:
+    - {node: "9",  input: "frame_rate"}
+    - {node: "12", input: "fps"}
+  seed:          {node: "5",  input: "seed"}
+  a2v_scale:     {node: "5",  input: "a2v_guidance_scale"}
