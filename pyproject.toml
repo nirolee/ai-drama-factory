@@ -1,0 +1,27 @@
+[project]
+name = "drama-factory"
+version = "0.1.0"
+description = "AI 连载短剧创作平台：Series→Episode→Shot 三层数据模型 + ComfyUI 远程生成 + ffmpeg 合成 + 多平台分发"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1",
+    "requests>=2.31",
+    "jsonschema>=4.21",
+    "edge-tts>=6.1",
+    "pydub>=0.25",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+drama = "drama.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["drama*"]
+
+[tool.setuptools.package-data]
+drama = ["schema/*.json"]

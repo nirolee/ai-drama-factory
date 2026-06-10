@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "drama-factory series bible",
+  "type": "object",
+  "required": ["schema_version", "series_id", "title", "style_guide", "characters"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "series_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "title": {"type": "string"},
+    "logline": {"type": "string"},
+    "total_episodes_planned": {"type": "integer"},
+    "worldview_doc": {"type": "string"},
+    "style_guide": {
+      "type": "object",
+      "required": ["visual_anchor", "aspect_ratio", "resolution", "fps"],
+      "properties": {
+        "visual_anchor": {"type": "string"},
+        "negative_prompt": {"type": "string"},
+        "aspect_ratio": {"type": "string", "enum": ["9:16", "16:9", "1:1"]},
+        "resolution": {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2},
+        "fps": {"type": "integer", "default": 24},
+        "subtitle_font": {"type": "string"}
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "appearance_anchor"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "name": {"type": "string"},
+          "role": {"type": "string"},
+          "appearance_anchor": {"type": "string"},
+          "trigger_word": {"type": "string"},
+          "lora": {
+            "type": ["object", "null"],
+            "required": ["name", "version"],
+            "properties": {
+              "name": {"type": "string"},
+              "base_model": {"type": "string"},
+              "weight": {"type": "number", "default": 0.85},
+              "version": {"type": "integer"},
+              "trained_at": {"type": "string"}
+            }
+          },
+          "voice": {
+            "type": "object",
+            "required": ["provider"],
+            "properties": {
+              "provider": {"type": "string", "enum": ["edge-tts", "indextts2"]},
+              "voice_id": {"type": "string"},
+              "rate": {"type": "string"},
+              "pitch": {"type": "string"},
+              "ref_audio": {"type": ["string", "null"]},
+              "emotion_default": {"type": "string"}
+            }
+          },
+          "refs": {
+            "type": "object",
+            "properties": {
+              "canonical_image": {"type": "string"},
+              "portfolio_dir": {"type": "string"}
+            }
+          },
+          "bio_doc": {"type": "string"},
+          "current_state": {"type": "string"}
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "anchor_prompt"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "name": {"type": "string"},
+          "anchor_prompt": {"type": "string"},
+          "ref_images": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "outline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["episode", "title"],
+        "properties": {
+          "episode": {"type": "integer"},
+          "title": {"type": "string"},
+          "planned_summary": {"type": "string"},
+          "status": {
+            "type": "string",
+            "enum": ["planned", "scripting", "generating", "done", "published"],
+            "default": "planned"
+          }
+        }
+      }
+    },
+    "continuity": {
+      "type": "object",
+      "properties": {
+        "foreshadowing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "desc"],
+            "properties": {
+              "id": {"type": "string"},
+              "desc": {"type": "string"},
+              "planted": {"type": "string"},
+              "payoff_planned_episode": {"type": "integer"},
+              "status": {"type": "string", "enum": ["open", "paid", "dropped"], "default": "open"}
+            }
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name"],
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "prompt_fragment": {"type": "string"},
+              "first_seen": {"type": "string"},
+              "holder": {"type": "string"}
+            }
+          }
+        },
+        "costumes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["character", "episodes", "prompt_fragment"],
+            "properties": {
+              "character": {"type": "string"},
+              "episodes": {"type": "array", "items": {"type": "integer"}},
+              "outfit_id": {"type": "string"},
+              "prompt_fragment": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "episode_summaries": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    }
+  }
+}
