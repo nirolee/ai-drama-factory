@@ -28,3 +28,15 @@ params:
   seed:          {node: "3",  input: "seed"}
 ```
 节点 id 看导出 JSON 的顶层 key；input 名看该节点 inputs 里的字段。
+
+## audio2v 实测结论（2026-06-11，gzitnoril 3060Ti 8GB）
+
+口型驱动（IA2V）必须用 smthemex 的 **audio2v** 采样模式，且：
+1. 音频时长必须 == frames/fps（clip stage 自动补齐：LEAD 0.25s 静音 + 台词 + 尾部 apad）
+2. 必须挂 spatial upsampler（`ltx-2.3-spatial-upscaler-x2-1.1.safetensors`，audio2v 没有 Stage2 会崩）
+3. KSampler 的 optional `encoder` 必须接视频 VAE encoder（否则 upsampler 不加载）
+4. ⚠ 节点包 bug 补丁：`LTX2/ltx_pipelines/merge_pipeline.py` 第 431 行
+   `state_outputs,images[...]` → `state_outputs[0],images[...]`（.bak 备份在旁边）
+   **更新 ComfyUI_LTX2_SM 节点包会覆盖此补丁，更新后必须重打！**
+5. 成片音轨是 audio VAE 重建版（音色有损），合成时用原始 TTS 覆盖——口型时机才是 IA2V 的产出
+6. 单镜 97帧 512²→1024² 实测 ~8 分钟（含模型冷加载；distilled 普通 I2V ~4.7 分钟）

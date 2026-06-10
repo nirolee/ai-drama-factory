@@ -92,8 +92,17 @@ class ClipStage(Stage):
             seed=shot.get("seed") or 1,
         )
         if self._is_lipsync(shot):
+            # audio2v 模式要求音频时长与 frames/fps 严格相等：
+            # 前导静音 LEAD_S + 台词 + 尾部静音补齐（口型起点与合成时 adelay 对位）
             voice = shot["artifacts"]["voice"]
-            kwargs["audio"] = self.comfy.upload_input(sdir / voice["path"])
+            padded = sdir / "voice_padded.wav"
+            total = frames / fps
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-i", str(sdir / voice["path"]),
+                 "-af", f"adelay={int(LEAD_S*1000)}|{int(LEAD_S*1000)},apad",
+                 "-t", f"{total:.4f}", "-ar", "48000", str(padded)],
+                check=True)
+            kwargs["audio"] = self.comfy.upload_input(padded)
 
         def reseed(api_prompt, attempt):
             kwargs["seed"] = kwargs["seed"] + attempt

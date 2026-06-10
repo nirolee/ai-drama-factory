@@ -20,7 +20,7 @@
    "gguf": "sulphur_distil-Q6_K.gguf",
    "distilled_lora": "none",
    "lora": "none",
-   "sampling_mode": "distilled",
+   "sampling_mode": "audio2v",
    "offload": true
   }
  },
@@ -53,7 +53,7 @@
  "30": {
   "class_type": "LoadAudio",
   "inputs": {
-   "audio": "test_line.mp3"
+   "audio": "test_line_padded.wav"
   }
  },
  "9": {
@@ -96,7 +96,7 @@
     0
    ],
    "steps": 8,
-   "seed": 20260611,
+   "seed": 20260615,
    "video_cfg_guidance_scale": 1.0,
    "video_stg_guidance_scale": 0.0,
    "video_rescale_scale": 0.0,
@@ -110,13 +110,17 @@
    "audio_skip_step": 0,
    "audio_stg_blocks": -1,
    "block_group_size": 2,
-   "spatial_upsampler": "none",
+   "spatial_upsampler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
    "positive": [
     "4",
     0
    ],
    "negative": [
     "4",
+    1
+   ],
+   "encoder": [
+    "1",
     1
    ]
   }
