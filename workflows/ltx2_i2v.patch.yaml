@@ -1,5 +1,5 @@
 template: ltx2_i2v.json
-version: 1
+version: 2
 params:
   motion_prompt: {node: "4",  input: "prompt"}
   negative:      {node: "4",  input: "negative_prompt"}

@@ -100,7 +100,7 @@
    "audio_skip_step": 0,
    "audio_stg_blocks": -1,
    "block_group_size": 2,
-   "spatial_upsampler": "ltx-2.3-spatial-upscaler-x2-1.1.safetensors",
+   "spatial_upsampler": "none",
    "positive": [
     "4",
     0
