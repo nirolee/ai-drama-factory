@@ -117,6 +117,8 @@ class Series:
         Claude 写脚本时不复制长 prompt，连续性由 series.json 数据保证。
         """
         text = shot["keyframe_prompt"]
+        for ch in self.data.get("characters", []):
+            text = text.replace("{character:%s}" % ch["id"], ch["appearance_anchor"])
         for loc in self.data.get("locations", []):
             text = text.replace("{location:%s}" % loc["id"], loc["anchor_prompt"])
         for ch in self.data.get("characters", []):

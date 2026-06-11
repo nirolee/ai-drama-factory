@@ -71,6 +71,7 @@ class ClipStage(Stage):
             kf.get("fingerprint", ""),
             voice.get("fingerprint", "") if self._is_lipsync(shot) else "",
             self._target_frames(shot),
+            self.series.style["resolution"],
             tpl.fingerprint_part(),
             shot.get("seed") or 0,
         )
@@ -84,9 +85,11 @@ class ClipStage(Stage):
 
         kf = shot["artifacts"]["keyframe"]
         image_ref = self.comfy.upload_input(sdir / kf["path"])
+        w, h = self.series.style["resolution"]
         kwargs = dict(
             motion_prompt=shot["motion_prompt"],
             image=image_ref,
+            width=w, height=h,
             frames=frames,
             fps=fps,
             seed=shot.get("seed") or 1,

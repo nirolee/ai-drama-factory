@@ -12,6 +12,8 @@ from pathlib import Path
 import click
 import yaml
 
+from .comfy.resolve import resolve_comfy_url
+
 from .state import Script, Series, STAGE_ORDER
 
 REPO_DIR = Path(__file__).parent.parent
@@ -176,7 +178,7 @@ def character_portfolio(ctx, char_id, count, comfy_url):
     ch = s.character(char_id)
     if not ch:
         raise SystemExit(f"角色 {char_id} 不存在")
-    url = comfy_url or _machines().get("gpu_host")
+    url = comfy_url or resolve_comfy_url()
     if not url:
         raise SystemExit("未配置 ComfyUI 地址（configs/machines.yaml gpu_host）")
     client = ComfyClient(url)
@@ -281,7 +283,7 @@ def episode_run(ctx, ep, stages, shot_filter, retry_failed, comfy_url):
         raise SystemExit(f"未知 stage: {bad}，可用 {STAGE_ORDER}")
     run_episode(_series(ctx), ep, stages=stage_list, shot_filter=shot_filter,
                 retry_failed=retry_failed,
-                comfy_url=comfy_url or _machines().get("gpu_host"))
+                comfy_url=comfy_url or resolve_comfy_url())
 
 
 @episode.command("review")

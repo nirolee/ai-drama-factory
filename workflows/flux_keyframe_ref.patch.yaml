@@ -1,0 +1,13 @@
+template: flux_keyframe_ref.json
+version: 1
+params:
+  prompt:    {node: "252", input: "text"}
+  ref_image: {node: "166", input: "image"}
+  seed:      {node: "257", input: "noise_seed"}
+  width:
+    - {node: "256", input: "width"}
+    - {node: "260", input: "width"}
+  height:
+    - {node: "256", input: "height"}
+    - {node: "260", input: "height"}
+  prefix: {node: "9", input: "filename_prefix"}
