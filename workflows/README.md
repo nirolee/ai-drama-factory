@@ -29,7 +29,7 @@ params:
 ```
 节点 id 看导出 JSON 的顶层 key；input 名看该节点 inputs 里的字段。
 
-## audio2v 实测结论（2026-06-11，gzitnoril 3060Ti 8GB）
+## audio2v 实测结论（RTX 3060Ti 8GB 实测）
 
 口型驱动（IA2V）必须用 smthemex 的 **audio2v** 采样模式，且：
 1. 音频时长必须 == frames/fps（clip stage 自动补齐：LEAD 0.25s 静音 + 台词 + 尾部 apad）

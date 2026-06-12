@@ -1,4 +1,4 @@
-# GPU 机 ComfyUI 地址（家里 Windows，--listen 0.0.0.0 启动，防火墙放行 8188）
-# ipconfig 看局域网 IP 后填入，例: http://10.86.254.15:8188
-gpu_host: http://10.86.255.9:8188
+# GPU 机 ComfyUI 地址（Windows + ComfyUI --listen 0.0.0.0，防火墙放行 8188）
+# 留 null 则自动从 SMB 挂载发现局域网 IP（见 drama/comfy/resolve.py）；也可手填 http://192.168.1.x:8188
+gpu_host: null
 poll_interval: 2

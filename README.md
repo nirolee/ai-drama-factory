@@ -2,11 +2,12 @@
 
 一个长故事 → 20-30 集 → 每集 5-10 分钟 → 每集几十个 ~5 秒 AI 视频片段。
 
-**架构**：Linux（本机）= 大脑和装配厂（状态/编排/TTS兜底/ffmpeg合成/分发）；
-家里 Windows GPU 机 = 纯算力（ComfyUI HTTP API :8188，生图/I2V/IA2V/TTS/超分）；
+**架构**：Linux 主机 = 大脑和装配厂（状态机/编排/TTS 兜底/ffmpeg 合成/分发）；
+局域网 Windows GPU 机 = 纯算力（ComfyUI HTTP API :8188，生图 / I2V / IA2V / TTS / 超分）；
 Claude Code 对话 = 创作界面（写剧本、改分镜、review 都在对话里）。
 
-完整设计文档：`~/.claude/plans/ancient-wobbling-deer.md`
+底层视频模型为 LTX-2.3（含 audio2v 音频驱动口型），生图为 FLUX.2 Klein。
+一个长故事的连续一致性（角色脸 / 角色声音 / 剧情伏笔）由 `series.json` 故事圣经统一维护。
 
 ## 创作循环
 
