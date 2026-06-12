@@ -43,23 +43,31 @@ def _xfade_segment(items: list[dict], transitions: list, out: Path, fps: int) ->
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for it in items:
         cmd += ["-i", it["path"]]
+    # 时间基归一：concat 把流归一到 AVTB，但原始输入是编码器时间基，
+    # 直接 concat→xfade 会因时间基不一致报错。先把每个输入统一到 AVTB。
+    norm = []
+    for i in range(len(items)):
+        # settb 必须放最后：fps 滤镜会把时间基改成 1/fps，settb=AVTB 再统一回 1/1000000
+        # （与 concat 输出的时间基一致），否则 concat→xfade 仍会时间基不匹配
+        norm.append(f"[{i}:v]fps={fps},format=yuv420p,settb=AVTB[nv{i}]")
+        norm.append(f"[{i}:a]aresample=44100,asettb=AVTB[na{i}]")
     vf, af = [], []
-    vprev, aprev = "[0:v]", "[0:a]"
+    vprev, aprev = "[nv0]", "[na0]"
     offset = 0.0
     for i in range(1, len(items)):
         name, dur = transitions[i - 1]
         vout, aout = f"[v{i}]", f"[a{i}]"
         if name:
             offset += items[i - 1]["duration_s"] - dur
-            vf.append(f"{vprev}[{i}:v]xfade=transition={name}:duration={dur}:offset={offset:.3f}{vout}")
-            af.append(f"{aprev}[{i}:a]acrossfade=d={dur}{aout}")
+            vf.append(f"{vprev}[nv{i}]xfade=transition={name}:duration={dur}:offset={offset:.3f}{vout}")
+            af.append(f"{aprev}[na{i}]acrossfade=d={dur}{aout}")
         else:
             offset += items[i - 1]["duration_s"]
-            vf.append(f"{vprev}[{i}:v]concat=n=2:v=1:a=0{vout}")
-            af.append(f"{aprev}[{i}:a]concat=n=2:v=0:a=1{aout}")
+            vf.append(f"{vprev}[nv{i}]concat=n=2:v=1:a=0{vout}")
+            af.append(f"{aprev}[na{i}]concat=n=2:v=0:a=1{aout}")
         vprev, aprev = vout, aout
     total = offset + items[-1]["duration_s"]
-    cmd += ["-filter_complex", ";".join(vf + af), "-map", vprev, "-map", aprev,
+    cmd += ["-filter_complex", ";".join(norm + vf + af), "-map", vprev, "-map", aprev,
             "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
             "-c:a", "aac", "-b:a", "160k", str(out)]
     subprocess.run(cmd, check=True)

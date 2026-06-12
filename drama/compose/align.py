@@ -31,9 +31,13 @@ def conform_shot(series: Series, script: Script, shot: dict, out_dir: Path, log=
     voice_art = arts.get("voice")
     voice_dur = voice_art["duration_s"] if voice_art else 0.0
 
-    target = max(shot.get("duration_hint", 0) or 0,
-                 (voice_dur + LEAD_S + 0.35) if voice_art else 0,
-                 clip_dur if not voice_art else 0)
+    # 有台词的镜：台词时长决定节奏（片段已按台词生成），不被 duration_hint 强行拉长
+    #   ——2.5s 旁白配 5s 画面会拖沓；只在片段比台词需要的还短时才补。
+    # 无台词的镜：用 duration_hint 作目标。
+    if voice_art:
+        target = max(clip_dur, voice_dur + LEAD_S + 0.35)
+    else:
+        target = max(clip_dur, shot.get("duration_hint", 0) or 0)
     deficit = round(target - clip_dur, 2)
     if deficit > MAX_PAD_S:
         return {"id": shot["id"], "path": None, "needs_regen": True,
